@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>search Weather </title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#2193b0,#6dd5ed);
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    width:400px;
+    padding:25px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+.search-box{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    height:45px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    padding-left:15px;
+    background:#f1f1f1;
+}
+
+button{
+    width:100px;
+    border:none;
+    border-radius:10px;
+    background:#2196f3;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1976d2;
+}
+
+#weather{
+    margin-top:20px;
+    text-align:center;
+}
+
+.city{
+    font-size:2rem;
+    font-weight:bold;
+}
+
+.temperature{
+    font-size:3rem;
+    color:#2196f3;
+}
+
+.description{
+    font-size:1.2rem;
+    margin-top:10px;
+}
+footer{
+    text-align:center;
+    margin-top:20px;
+    color:#666;
+    font-size:14px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="search-box">
+        <input
+            type="search"
+            id="search-box"
+            placeholder="🔍 Enter City Name">
+        <button id="search-btn">
+            Search
+        </button>
+    </div>
+
+    <div id="weather"></div>
+    <footer>
+        😊 made by akshya
+    </footer>
+
+</div>
+
+<script>
+
+const inp = document.getElementById("search-box");
+const btn = document.getElementById("search-btn");
+const weatherBox = document.getElementById("weather");
+
+inp.addEventListener("focus", () => {
+    inp.setAttribute("placeholder","Enter City Name");
+});
+
+inp.addEventListener("blur", () => {
+    inp.setAttribute("placeholder","🔍 Enter City Name");
+});
+
+inp.addEventListener("keydown",(event)=>{
+    if(event.key === "Enter"){
+        showWeather();
+    }
+});
+
+btn.addEventListener("click",showWeather);
+
+async function showWeather(){
+
+    const city = inp.value.trim();
+
+    if(city === ""){
+        weatherBox.innerHTML =
+        "<h3>Please Enter A City Name</h3>";
+        return;
+    }
+
+    weatherBox.innerHTML =
+    "<h3>Loading...</h3>";
+
+    try{
+
+        const response =
+        await fetch(`https://goweather.xyz/v2/weather/${city}`);
+
+        const data = await response.json();
+
+        weatherBox.innerHTML = `
+            <div class="city">${city}</div>
+            <div class="temperature">${data.temperature}</div>
+            <div class="description">${data.description}</div>
+        `;
+
+    }
+    catch(error){
+
+        weatherBox.innerHTML =
+        "<h3>Failed To Fetch Weather Data</h3>";
+
+        console.log(error);
+    }
+}
+
+</script>
+
+</body>
+</html>
